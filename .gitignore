@@ -32,3 +32,4 @@ build/
 ### VS Code ###
 .vscode/
 hs_err_pid12140.log hs_err_pid14288.log hs_err_pid15828.log hs_err_pid16600.log hs_err_pid16832.log hs_err_pid8740.log
+hs_err_pid*.log
