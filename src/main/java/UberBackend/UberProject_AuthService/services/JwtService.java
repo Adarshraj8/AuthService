@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 
@@ -55,9 +56,13 @@ public class JwtService {
 	   
 	}
 	
+//	 public Key getSiginKey() {
+//		return Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
+//	}
 	 public Key getSiginKey() {
-		return Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
-	}
+		    byte[] keyBytes = Decoders.BASE64.decode(SECRET);
+		    return Keys.hmacShaKeyFor(keyBytes);
+		}
 
 	 public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
 	       final Claims claims = extractAllPayloads(token);

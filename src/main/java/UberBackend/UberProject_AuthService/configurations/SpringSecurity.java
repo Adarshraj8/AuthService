@@ -40,13 +40,13 @@ public class SpringSecurity implements WebMvcConfigurer {
 	    return http
 	    		 .csrf(AbstractHttpConfigurer::disable)
 	             .cors(Customizer.withDefaults()) // Let Spring use your WebMvcConfigurer CORS config
-	            .authorizeHttpRequests(auth -> auth
-	                    .requestMatchers("/api/v1/auth/signup/*").permitAll()
-	                    .requestMatchers("/api/v1/auth/signin/*").permitAll()
-	                    .requestMatchers("/api/v1/auth/validate").authenticated()
-	                    .requestMatchers(HttpMethod.OPTIONS).permitAll()
-	                    .anyRequest().authenticated()// ⛔ All other requests require authentication
-	            )
+	             .authorizeHttpRequests(auth -> auth
+	            	        .antMatchers("/api/v1/auth/signup/**").permitAll()
+	            	        .antMatchers("/api/v1/auth/signin/**").permitAll()
+	            	        .antMatchers("/api/v1/auth/validate").authenticated()
+	            	        .antMatchers(HttpMethod.OPTIONS, "/**").permitAll() // preflight
+	            	        .anyRequest().authenticated()
+	            	)
 	            .authenticationProvider(authenticationProvider())
 	            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
 	            .build();
